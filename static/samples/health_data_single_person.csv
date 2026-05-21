@@ -1,0 +1,2 @@
+patient_id,visit_date,clinic_site,assessment_type,sex,ethnicity,notes,Pregnancies,glucose_mg_dl,bp,skin_thickness,2h_serum_insulin,BMI,diabetes_pedigree,Age,fasting_hours,hba1c_est_pct,medication_flags,phone_last4,consent_version
+PT-SINGLE-2024-0412,2024-04-12,METRO-A,screening,F,not_specified,one-person export: family hx T2D; sedentary job; walks 2x week,1,132,78,26,118,29.2,0.55,44,10,5.9,none,7821,v2024-01

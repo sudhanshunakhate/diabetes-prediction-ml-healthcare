@@ -1,0 +1,27 @@
+# Diabetes Detection System — Python dependencies
+# Install everything at once (from project root):
+#   pip install -r requirements.txt
+#
+# Use a virtual environment first (recommended):
+#   python -m venv .venv
+#   .venv\Scripts\activate          # Windows
+#   source .venv/bin/activate       # macOS / Linux
+
+# --- Web API & validation ---
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+
+# --- ML & data ---
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# --- HTTP (optional AI advisor: Groq / Ollama / Hugging Face) ---
+httpx>=0.26.0
+
+# --- Optional training data via Kaggle Hub ---
+kagglehub>=0.3.0

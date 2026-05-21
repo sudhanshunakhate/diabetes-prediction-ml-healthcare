@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predict — Diabetes Detection System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="/index.html" class="brand">
+        <i class="fas fa-heart-pulse" aria-hidden="true"></i>
+        Diabetes Detection System
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/predict.html" data-nav="predict">Predict</a>
+        <a href="/history.html" data-nav="history">History</a>
+        <a href="/insights.html" data-nav="insights">Insights</a>
+        <a href="/about.html" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div id="step-form">
+      <div class="page-title-block">
+        <h1><i class="fas fa-chart-column"></i> Diabetes Prediction</h1>
+        <p class="sub">Choose your situation, add context, then enter the eight values the model uses (many can come from a home glucometer, BP cuff, scale, or past labs without a new doctor visit).</p>
+      </div>
+
+      <div class="main-card" style="margin-bottom:1.25rem">
+        <h2 class="result-header" style="margin-top:0;font-size:1.1rem"><i class="fas fa-user-doctor"></i> Who is this for?</h2>
+        <div class="mode-toggle" role="radiogroup" aria-label="Patient situation">
+          <label>
+            <input type="radio" name="profile_mode" value="first_time" checked />
+            <span class="mode-option"><i class="fas fa-heart-pulse"></i> First-time check / not diagnosed</span>
+          </label>
+          <label>
+            <input type="radio" name="profile_mode" value="living_with_diabetes" />
+            <span class="mode-option"><i class="fas fa-syringe"></i> Already diagnosed — how things look now</span>
+          </label>
+        </div>
+
+        <div id="profileFirstTime" class="profile-section">
+          <h3><i class="fas fa-search" style="color:var(--blue)"></i> Screening context</h3>
+          <p class="hint">Optional — helps tailor advice. Unchecked items mean &quot;not specified.&quot; While you&apos;re on first-time check, the eight PIMA fields below follow these ticks (you can override any value).</p>
+          <button type="button" class="clear-all-checks-btn">Clear all checks</button>
+          <div class="profile-grid">
+            <label class="chk full"><input type="checkbox" id="pf_family" /> Close biological relative has diabetes</label>
+            <label class="chk full"><input type="checkbox" id="pf_thirst" /> Increased thirst or urination lately</label>
+            <label class="chk full"><input type="checkbox" id="pf_weight" /> Unexplained weight loss</label>
+            <label class="chk full"><input type="checkbox" id="pf_tingle" /> Numbness/tingling or blurred vision</label>
+            <label class="chk full"><input type="checkbox" id="pf_predm" /> Was told I had prediabetes before</label>
+            <label class="chk full"><input type="checkbox" id="pf_meter" /> I use a home blood glucose meter sometimes</label>
+            <div class="full">
+              <label for="pf_activity" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Usual activity level</label>
+              <select id="pf_activity">
+                <option value="">Rather not say</option>
+                <option value="unknown">Not sure</option>
+                <option value="sedentary">Mostly sedentary</option>
+                <option value="light">Light (e.g. walking sometimes)</option>
+                <option value="moderate">Moderate several days/week</option>
+                <option value="active">Active most days</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="profileDiagnosed" class="profile-section hidden">
+          <h3><i class="fas fa-notes-medical" style="color:var(--blue)"></i> Living with diabetes — current picture</h3>
+          <p class="hint">Optional. The model still uses the eight numeric fields below; this shapes follow-up suggestions.</p>
+          <button type="button" class="clear-all-checks-btn">Clear all checks</button>
+          <div class="profile-grid">
+            <div>
+              <label for="pd_type" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Type (as you understand it)</label>
+              <select id="pd_type">
+                <option value="">Rather not say</option>
+                <option value="type1">Type 1</option>
+                <option value="type2">Type 2</option>
+                <option value="gestational_other">Gestational / other</option>
+                <option value="unsure">Unsure</option>
+              </select>
+            </div>
+            <div>
+              <label for="pd_years" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Years since diagnosis (approx.)</label>
+              <input type="number" id="pd_years" min="0" max="60" step="0.5" placeholder="e.g. 5" style="width:100%;max-width:200px;padding:0.5rem;border:1px solid var(--border);border-radius:8px" />
+            </div>
+            <div>
+              <label for="pd_insulin_sel" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Insulin use</label>
+              <select id="pd_insulin_sel">
+                <option value="">Rather not say</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div>
+              <label for="pd_oral_sel" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Oral diabetes medications</label>
+              <select id="pd_oral_sel">
+                <option value="">Rather not say</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div>
+              <label for="pd_a1c" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Most recent A1c % (if you know it)</label>
+              <input type="number" id="pd_a1c" min="4" max="15" step="0.1" placeholder="e.g. 7.2" style="width:100%;max-width:200px;padding:0.5rem;border:1px solid var(--border);border-radius:8px" />
+            </div>
+            <div>
+              <label for="pd_care" style="font-size:0.82rem;font-weight:600;color:var(--muted)">Diabetes-related doctor visit in last 12 months?</label>
+              <select id="pd_care">
+                <option value="">Rather not say</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <label class="chk full"><input type="checkbox" id="pd_lows" /> Frequent low glucose episodes recently</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-row" id="quickFillRow" role="group" aria-label="Quick fill sample data">
+        <button type="button" id="demoTypical" data-quick-fill="typical">Quick fill: typical</button>
+        <button type="button" id="demoHigh" data-quick-fill="high_risk">Quick fill: higher risk</button>
+        <button type="button" id="demoLow" data-quick-fill="low_risk">Quick fill: lower risk</button>
+        <button type="button" class="clear-all-checks-btn" aria-label="Clear all profile checkboxes">Clear all checks</button>
+      </div>
+
+      <div class="main-card">
+        <p class="pima-hint">
+          <strong>These eight values</strong> match the PIMA research dataset the model was trained on.
+          Glucose can be a fasting or random home reading; blood pressure from a home cuff; BMI from height/weight; skin fold and lab insulin are less common at home — use your last clinic values or an estimate only for exploration.
+        </p>
+        <form id="assessForm" onsubmit="return false">
+          <div class="form-grid-predict">
+            <div><label for="Pregnancies">Pregnancies</label><input type="number" id="Pregnancies" name="Pregnancies" step="1" min="0" max="20" autocomplete="off" /></div>
+            <div><label for="Glucose">Glucose Level (mg/dL)</label><input type="number" id="Glucose" name="Glucose" step="1" min="0" max="300" autocomplete="off" /></div>
+            <div><label for="BloodPressure">Blood Pressure (mm Hg)</label><input type="number" id="BloodPressure" name="BloodPressure" step="1" min="0" max="200" autocomplete="off" /></div>
+            <div><label for="SkinThickness">Skin Thickness (mm)</label><input type="number" id="SkinThickness" name="SkinThickness" step="1" min="0" max="100" autocomplete="off" /></div>
+            <div><label for="Insulin">Insulin Level (μU/ml)</label><input type="number" id="Insulin" name="Insulin" step="1" min="0" max="900" autocomplete="off" /></div>
+            <div><label for="BMI">BMI</label><input type="number" id="BMI" name="BMI" step="0.1" min="10" max="70" autocomplete="off" /></div>
+            <div><label for="DiabetesPedigreeFunction">Diabetes Pedigree Function</label><input type="number" id="DiabetesPedigreeFunction" name="DiabetesPedigreeFunction" step="0.01" min="0" max="3" autocomplete="off" /></div>
+            <div><label for="Age">Age (years)</label><input type="number" id="Age" name="Age" step="1" min="1" max="120" autocomplete="off" /></div>
+          </div>
+          <div class="form-actions-predict">
+            <button type="button" class="btn-predict" id="btnPredict"><i class="fas fa-magnifying-glass"></i> Predict</button>
+            <button type="button" class="btn-reset" id="btnReset"><i class="fas fa-rotate-left"></i> Reset</button>
+          </div>
+        </form>
+        <div id="errorBox" class="error-banner hidden"></div>
+      </div>
+
+      <div class="section-divider">or</div>
+
+      <div class="main-card upload-card">
+        <h2 class="result-header" style="margin-top:0;font-size:1.15rem">
+          <i class="fas fa-file-arrow-up"></i> Upload health data
+        </h2>
+        <p class="sub" style="margin:0 0 1rem;color:var(--muted);font-size:0.95rem">
+          Upload a <strong>CSV</strong> or <strong>JSON</strong> file with your eight PIMA-style metrics. The model uses the same fields as the form above.
+          You may include <strong>extra columns</strong> (IDs, dates, notes); they are ignored if the eight required fields are present under recognized names.
+          CSV files with multiple rows use the <strong>first data row</strong> only.
+          (The &quot;first-time vs diagnosed&quot; profile section applies to manual entry; uploads run the model on numbers only.)
+        </p>
+        <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Drop file or click to browse">
+          <p><i class="fas fa-cloud-arrow-up" style="color:var(--blue);font-size:1.5rem"></i></p>
+          <p>Drag and drop a file here, or choose a file from your device.</p>
+          <input type="file" id="fileInput" accept=".csv,.json,text/csv,application/json" />
+          <label for="fileInput" class="btn-upload" id="fileInputLabel"><i class="fas fa-folder-open"></i> Choose file</label>
+          <p class="upload-filename" id="uploadFileName"></p>
+        </div>
+        <button type="button" class="btn-predict" id="btnPredictUpload" style="margin-top:1rem">
+          <i class="fas fa-stethoscope"></i> Run prediction from file
+        </button>
+        <div id="uploadErrorBox" class="error-banner hidden" style="margin-top:1rem"></div>
+        <a class="upload-template-link" href="/static/samples/health_data_template.csv" download>
+          <i class="fas fa-download"></i> Download CSV template
+        </a>
+        ·
+        <a class="upload-template-link" href="/static/samples/health_data_template.json" download>JSON template</a>
+        ·
+        <a class="upload-template-link" href="/static/samples/health_data_complex.csv" download>Sample multi-column CSV</a>
+        ·
+        <a class="upload-template-link" href="/static/samples/health_data_single_person.csv" download>Single person (CSV)</a>
+        ·
+        <a class="upload-template-link" href="/static/samples/health_data_single_person.json" download>Single person (JSON)</a>
+      </div>
+    </div>
+
+    <div id="step-loading" class="hidden">
+      <div class="main-card loading-screen">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Analyzing Your Data…</h2>
+        <p>Our machine learning model is processing your information. Please wait a moment.</p>
+      </div>
+    </div>
+
+    <div id="step-results" class="hidden">
+      <div class="main-card">
+        <h2 class="result-header"><i class="fas fa-chart-bar"></i> Prediction Result</h2>
+
+        <div id="uploadMetaNote" class="analysis-note hidden" style="margin-bottom:1rem"></div>
+
+        <div id="profileSummary" class="profile-summary hidden"></div>
+
+        <div id="resultAlert" class="result-alert diabetic"></div>
+
+        <div class="metrics-row">
+          <div class="metric-mini diabetic" id="metricProb">
+            <div class="label"><i class="fas fa-microscope"></i> Risk Probability</div>
+            <div class="value" id="riskProbValue">—</div>
+          </div>
+          <div class="metric-mini diabetic" id="metricLevel">
+            <div class="label"><i class="fas fa-microscope"></i> Risk Level</div>
+            <div class="value" id="riskLevelValue">—</div>
+          </div>
+        </div>
+
+        <div class="result-footer-bar" id="resultFooterBar">
+          Take necessary precautions and maintain a healthy lifestyle.
+        </div>
+
+        <h3 style="margin:0 0 0.75rem;font-size:1.05rem"><i class="fas fa-table" style="color:var(--blue)"></i> Your values vs. reference</h3>
+        <div class="analysis-table-wrap">
+          <table class="analysis-table" id="analysisTable">
+            <thead><tr><th>Parameter</th><th>Your Value</th><th>Normal Range</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="analysis-note">Values outside typical reference ranges may indicate higher risk; interpretation should always be clinician-led.</p>
+
+        <h3 style="margin:1.5rem 0 0.75rem;font-size:1.05rem"><i class="fas fa-circle-check" style="color:var(--green)"></i> Recommendations</h3>
+        <div class="rec-cards" id="recCards"></div>
+
+        <div class="importance-chart-header">
+          <h3 style="margin:0;font-size:1.05rem">Model feature importance</h3>
+          <label class="importance-chart-select">
+            <span class="importance-chart-select-label">Chart</span>
+            <select id="importanceChartType" aria-label="Feature importance chart type">
+              <option value="bar_v">Vertical bars (magnitude)</option>
+              <option value="bar_h">Horizontal bars (magnitude)</option>
+              <option value="doughnut">Doughnut (share of total)</option>
+              <option value="polarArea">Polar area (magnitude)</option>
+              <option value="radar">Radar (magnitude)</option>
+              <option value="line">Line (ordered comparison)</option>
+            </select>
+          </label>
+        </div>
+        <p class="importance-chart-hint">All views use the same model importance scores (non‑negative). Doughnut arcs show each feature’s fraction of the total importance.</p>
+        <div class="chart-box" style="height:280px"><canvas id="importanceChart"></canvas></div>
+
+        <div style="text-align:center;margin-top:1.5rem">
+          <button type="button" class="btn-predict" id="btnPredictAgain"><i class="fas fa-redo"></i> Predict Again</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="page-footer-note">Not for clinical diagnosis. Educational decision-support only.</p>
+  </div>
+
+  <script src="/static/js/app.js?v=1" defer></script>
+  <script src="/static/js/predict.js?v=chart-types" defer></script>
+</body>
+</html>

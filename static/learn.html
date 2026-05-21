@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Learn — Workflow</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a href="/" class="brand" style="text-decoration:none;color:inherit">
+        <span class="icon" aria-hidden="true">🩺</span>
+        Diabetes Screening Lab
+      </a>
+      <nav>
+        <a href="/index.html">Home</a>
+        <a href="/predict.html">Assessment</a>
+        <a href="/learn.html">Learn</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <h1>System workflow</h1>
+      <p class="lead">From your inputs to risk bands and optional AI narrative—every step is traceable in the backend.</p>
+    </section>
+
+    <ol class="card" style="margin:0;padding:1.5rem 1.5rem 1.5rem 2rem">
+      <li style="margin:0.5rem 0"><strong>User input</strong> — Eight numeric features plus outcome column in training data.</li>
+      <li style="margin:0.5rem 0"><strong>Cleaning</strong> — Zeros in biological fields treated as missing and imputed with medians (training-time policy).</li>
+      <li style="margin:0.5rem 0"><strong>Feature scaling</strong> — StandardScaler inside the saved sklearn Pipeline.</li>
+      <li style="margin:0.5rem 0"><strong>ML model</strong> — Random Forest vs Logistic Regression; best ROC-AUC on hold-out set is persisted.</li>
+      <li style="margin:0.5rem 0"><strong>Prediction</strong> — Probability of positive class; threshold 0.5 for binary label.</li>
+      <li style="margin:0.5rem 0"><strong>Risk analysis</strong> — Mapped to low / moderate / elevated / high bands.</li>
+      <li style="margin:0.5rem 0"><strong>Output</strong> — Recommendations, importances chart, and optional LLM layer (Groq, Ollama, or local rules).</li>
+    </ol>
+
+    <section class="card" style="margin-top:1.5rem">
+      <h3 style="margin-top:0">Optional free AI</h3>
+      <p style="color:var(--muted);margin:0 0 0.75rem">
+        Set environment variables before starting Uvicorn:
+      </p>
+      <ul style="color:var(--muted)">
+        <li><code>GROQ_API_KEY</code> — free tier at <a href="https://console.groq.com" target="_blank" rel="noopener">Groq Console</a></li>
+        <li><code>OLLAMA_HOST</code> / <code>OLLAMA_MODEL</code> — run <code>ollama run phi3:mini</code> locally</li>
+        <li><code>HF_API_TOKEN</code> — optional Hugging Face Inference for compatible models</li>
+      </ul>
+    </section>
+
+    <p class="footer-note"><a href="/predict.html">Try the assessment →</a></p>
+  </main>
+  <script src="/static/js/app.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => DiabetesApp.setActiveNav());</script>
+</body>
+</html>

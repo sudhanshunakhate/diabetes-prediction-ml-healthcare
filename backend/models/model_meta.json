@@ -1,0 +1,161 @@
+{
+  "selected_model": "random_forest",
+  "metrics": {
+    "random_forest": {
+      "accuracy": 0.7662337662337663,
+      "roc_auc": 0.8262962962962963,
+      "report": {
+        "0": {
+          "precision": 0.82,
+          "recall": 0.82,
+          "f1-score": 0.82,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6666666666666666,
+          "support": 54.0
+        },
+        "accuracy": 0.7662337662337663,
+        "macro avg": {
+          "precision": 0.7433333333333333,
+          "recall": 0.7433333333333333,
+          "f1-score": 0.7433333333333333,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7662337662337663,
+          "recall": 0.7662337662337663,
+          "f1-score": 0.7662337662337663,
+          "support": 154.0
+        }
+      }
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.7467532467532467,
+      "roc_auc": 0.8055555555555555,
+      "report": {
+        "0": {
+          "precision": 0.7904761904761904,
+          "recall": 0.83,
+          "f1-score": 0.8097560975609757,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.6530612244897959,
+          "recall": 0.5925925925925926,
+          "f1-score": 0.6213592233009708,
+          "support": 54.0
+        },
+        "accuracy": 0.7467532467532467,
+        "macro avg": {
+          "precision": 0.7217687074829932,
+          "recall": 0.7112962962962963,
+          "f1-score": 0.7155576604309732,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7422917218835586,
+          "recall": 0.7467532467532467,
+          "f1-score": 0.7436948559373376,
+          "support": 154.0
+        }
+      }
+    },
+    "gradient_boosting": {
+      "accuracy": 0.7597402597402597,
+      "roc_auc": 0.8229629629629629,
+      "report": {
+        "0": {
+          "precision": 0.8,
+          "recall": 0.84,
+          "f1-score": 0.8195121951219512,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.673469387755102,
+          "recall": 0.6111111111111112,
+          "f1-score": 0.6407766990291263,
+          "support": 54.0
+        },
+        "accuracy": 0.7597402597402597,
+        "macro avg": {
+          "precision": 0.736734693877551,
+          "recall": 0.7255555555555555,
+          "f1-score": 0.7301444470755387,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7556321229790618,
+          "recall": 0.7597402597402597,
+          "f1-score": 0.7568387094790126,
+          "support": 154.0
+        }
+      }
+    },
+    "logistic_regression": {
+      "accuracy": 0.7337662337662337,
+      "roc_auc": 0.8125925925925926,
+      "report": {
+        "0": {
+          "precision": 0.8241758241758241,
+          "recall": 0.75,
+          "f1-score": 0.7853403141361257,
+          "support": 100.0
+        },
+        "1": {
+          "precision": 0.6031746031746031,
+          "recall": 0.7037037037037037,
+          "f1-score": 0.6495726495726496,
+          "support": 54.0
+        },
+        "accuracy": 0.7337662337662337,
+        "macro avg": {
+          "precision": 0.7136752136752136,
+          "recall": 0.7268518518518519,
+          "f1-score": 0.7174564818543876,
+          "support": 154.0
+        },
+        "weighted avg": {
+          "precision": 0.7466818895390324,
+          "recall": 0.7337662337662337,
+          "f1-score": 0.737733470717764,
+          "support": 154.0
+        }
+      }
+    }
+  },
+  "feature_names": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "n_samples": 768,
+  "training": {
+    "description": "Merged PIMA-schema data from multiple URLs, optional local/Kaggle CSVs, optional kagglehub.",
+    "merge": {
+      "n_sources_loaded": 4,
+      "rows_before_dedup": 3072,
+      "rows_after_dedup": 768,
+      "rows_dropped_duplicate": 2304,
+      "per_source_rows": {
+        "pima_jbrownlee": 768,
+        "pima_csv_github": 768,
+        "pima_plotly_mirror": 768,
+        "kagglehub:mathchi/diabetes-data-set": 768
+      }
+    },
+    "load": {
+      "kagglehub_mode": "auto",
+      "kagglehub_datasets_env": "mathchi/diabetes-data-set",
+      "local_csv": [],
+      "kagglehub_frames_loaded": 1
+    }
+  }
+}

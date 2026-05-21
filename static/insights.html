@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Health Insights — Diabetes Detection System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="/index.html" class="brand">
+        <i class="fas fa-heart-pulse" aria-hidden="true"></i>
+        Diabetes Detection System
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/predict.html" data-nav="predict">Predict</a>
+        <a href="/history.html" data-nav="history">History</a>
+        <a href="/insights.html" data-nav="insights">Insights</a>
+        <a href="/about.html" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-title-block">
+      <h1><i class="fas fa-chart-line"></i> Health Insights</h1>
+      <p class="sub">Visual analysis of important factors from your last prediction.</p>
+    </div>
+
+    <p id="insightsEmpty" class="main-card" style="color:var(--muted)">
+      No assessment data yet. Complete a run on the <a href="/predict.html">Predict</a> page first.
+    </p>
+
+    <div id="insightsContent" class="hidden">
+      <p id="insightsProbSummary" style="margin:0 0 1rem;font-weight:600;color:var(--muted)"></p>
+
+      <div class="insights-grid">
+        <div class="insight-panel">
+          <h3><i class="fas fa-droplet" style="color:var(--blue)"></i> Glucose level</h3>
+          <div class="chart-tall"><canvas id="chartGlucose"></canvas></div>
+        </div>
+        <div class="insight-panel">
+          <h3><i class="fas fa-weight-scale" style="color:var(--green)"></i> BMI</h3>
+          <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap">
+            <div class="chart-tall" style="flex:1;min-width:200px"><canvas id="chartBmi"></canvas></div>
+            <div style="text-align:center;padding:0.5rem">
+              <div id="bmiBig" style="font-size:2rem;font-weight:800;color:var(--text)">—</div>
+              <div style="font-size:0.85rem;color:var(--muted)">Your BMI</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:var(--muted);margin:0.5rem 0 0">Legend: Normal (&lt;25), Overweight (25–30), Obese (&gt;30)</p>
+        </div>
+        <div class="insight-panel" style="grid-column:1/-1">
+          <h3><i class="fas fa-person-cane" style="color:var(--blue)"></i> Age factor</h3>
+          <div class="chart-tall"><canvas id="chartAge"></canvas></div>
+          <p id="ageInsightNote" style="margin-top:1rem;font-size:0.92rem;color:var(--text)"></p>
+        </div>
+      </div>
+    </div>
+
+    <p class="page-footer-note">Charts are illustrative; follow your healthcare provider for interpretation.</p>
+  </div>
+
+  <script src="/static/js/app.js?v=2" defer></script>
+  <script src="/static/js/insights.js?v=2" defer></script>
+</body>
+</html>

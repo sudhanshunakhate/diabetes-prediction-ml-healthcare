@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diabetes Detection System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="/index.html" class="brand">
+        <i class="fas fa-heart-pulse" aria-hidden="true"></i>
+        Diabetes Detection System
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/predict.html" data-nav="predict">Predict</a>
+        <a href="/history.html" data-nav="history">History</a>
+        <a href="/insights.html" data-nav="insights">Insights</a>
+        <a href="/about.html" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <section class="hero-home">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker">Welcome to</p>
+          <h1 class="hero-title">Diabetes Detection System</h1>
+          <p class="hero-sub">
+            This system uses machine learning to estimate diabetes risk based on your health parameters
+            (PIMA-style dataset features). Results are instant and intended for education and awareness.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary-lg" href="/predict.html"><i class="fas fa-chart-line"></i> Get Started</a>
+            <a class="btn-outline-lg" href="/about.html"><i class="fas fa-circle-info"></i> Learn More</a>
+          </div>
+        </div>
+        <div class="hero-illustration">
+          <div class="glucometer">
+            <div class="glucometer-screen">120 <span style="font-size:0.65em">mg/dL</span></div>
+            <span class="glucometer-drop" aria-hidden="true">🩸</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="feature-row">
+      <article class="feature-card">
+        <div class="icon-wrap" style="background:#e7f1ff;color:var(--blue)"><i class="fas fa-brain"></i></div>
+        <h3>Accurate Prediction</h3>
+        <p>ML model trained on the PIMA Indians Diabetes medical dataset with hold-out evaluation.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon-wrap" style="background:#fff8e6;color:#c9a227"><i class="fas fa-bolt"></i></div>
+        <h3>Fast Results</h3>
+        <p>Get probability, risk level, and recommendations in seconds after you submit the form.</p>
+      </article>
+      <article class="feature-card">
+        <div class="icon-wrap" style="background:#e8f5e9;color:var(--green)"><i class="fas fa-shield-heart"></i></div>
+        <h3>Health Insights</h3>
+        <p>Charts compare your values to reference bands and visualize model feature importance.</p>
+      </article>
+    </div>
+
+    <p class="page-footer-note">Educational use only. Not a substitute for professional medical advice.</p>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", () => DiabetesApp.setActiveNav());</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "patient_id": "PT-SINGLE-2024-0412",
+  "visit_date": "2024-04-12",
+  "clinic_site": "METRO-A",
+  "assessment_type": "screening",
+  "sex": "F",
+  "ethnicity": "not_specified",
+  "notes": "Single-person JSON export: same metrics as health_data_single_person.csv",
+  "fasting_hours": 10,
+  "hba1c_est_percent": 5.9,
+  "medication_flags": "none",
+  "Pregnancies": 1,
+  "Glucose": 132,
+  "BloodPressure": 78,
+  "SkinThickness": 26,
+  "Insulin": 118,
+  "BMI": 29.2,
+  "DiabetesPedigreeFunction": 0.55,
+  "Age": 44
+}

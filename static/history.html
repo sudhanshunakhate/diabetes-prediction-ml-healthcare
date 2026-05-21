@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>History — Diabetes Detection System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="/index.html" class="brand">
+        <i class="fas fa-heart-pulse" aria-hidden="true"></i>
+        Diabetes Detection System
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/predict.html" data-nav="predict">Predict</a>
+        <a href="/history.html" data-nav="history">History</a>
+        <a href="/insights.html" data-nav="insights">Insights</a>
+        <a href="/about.html" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="history-layout">
+      <div class="main-card">
+        <div class="page-title-block" style="margin-bottom:1rem">
+          <h1><i class="fas fa-clock-rotate-left"></i> Prediction History</h1>
+          <p class="sub">View your past predictions (saved in this browser).</p>
+        </div>
+
+        <p id="historyEmpty" class="hidden" style="color:var(--muted)">No history yet. Run a prediction on the Predict page.</p>
+
+        <div style="overflow-x:auto">
+          <table class="data-table" id="historyTable">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Glucose</th>
+                <th>BMI</th>
+                <th>Age</th>
+                <th>Result</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="clear-history-wrap">
+          <button type="button" class="btn-clear" id="btnClearHistory"><i class="fas fa-trash"></i> Clear History</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h3><i class="fas fa-chart-column" style="color:var(--blue)"></i> Health Analytics</h3>
+          <p class="sub">Visual analysis (last assessment)</p>
+          <div class="chart-box">
+            <canvas id="glucoseCompareChart"></canvas>
+          </div>
+          <div class="age-factor">
+            <h4><i class="fas fa-bell"></i> Age Factor</h4>
+            <p id="ageFactorText">Run a prediction to see contextual notes.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <p class="page-footer-note">
+      History is stored locally in your browser only. Run the app through the same address you use for Predict (for example <code>http://127.0.0.1:8000</code>) so this page can read the same saved entries.
+    </p>
+  </div>
+
+  <script src="/static/js/app.js?v=2" defer></script>
+  <script src="/static/js/history.js?v=2" defer></script>
+</body>
+</html>

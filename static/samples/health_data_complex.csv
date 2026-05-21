@@ -1,0 +1,9 @@
+patient_id,visit_date,clinic_site,assessment_type,sex,ethnicity,notes,Pregnancies,glucose_mg_dl,bp,skin_thickness,2h_serum_insulin,BMI,diabetes_pedigree,Age,fasting_hours,hba1c_est_pct,medication_flags
+PT-2024-001,2024-03-12,METRO-A,screening,F,not_specified,walk-in community screen,0,92,64,14,48,22.4,0.22,24,10,,none
+PT-2024-002,2024-03-15,SUBURB-B,follow-up,M,not_specified,repeat labs after diet counseling,1,118,74,22,102,26.1,0.41,33,8,5.4,metformin_trial
+PT-2024-003,2024-03-18,METRO-A,screening,F,not_specified,family history T2D,2,143,82,28,130,29.8,0.62,41,12,,none
+PT-2024-004,2024-03-20,RURAL-C,screening,M,not_specified,occupational health fair,0,101,70,19,88,24.0,0.35,29,9,,none
+PT-2024-005,2024-03-22,METRO-A,diagnostic_workup,F,not_specified,polyuria polydipsia,1,167,92,35,168,32.4,0.85,48,11,6.1,oral_hypoglycemic
+PT-2024-006,2024-03-25,SUBURB-B,screening,M,not_specified,athletic build low adiposity,0,88,58,12,42,21.2,0.18,22,10,,none
+PT-2024-007,2024-03-27,METRO-A,follow-up,F,not_specified,postpartum check,3,136,76,30,155,27.5,0.48,36,9,5.7,insulin_gestational_prior
+PT-2024-008,2024-03-29,RURAL-C,screening,M,not_specified,older adult wellness day,0,125,78,24,95,26.9,0.55,63,10,,statin

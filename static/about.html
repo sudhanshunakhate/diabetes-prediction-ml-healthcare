@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Diabetes Detection System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/css/theme.css" />
+</head>
+<body>
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="/index.html" class="brand">
+        <i class="fas fa-heart-pulse" aria-hidden="true"></i>
+        Diabetes Detection System
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html" data-nav="home">Home</a>
+        <a href="/predict.html" data-nav="predict">Predict</a>
+        <a href="/history.html" data-nav="history">History</a>
+        <a href="/insights.html" data-nav="insights">Insights</a>
+        <a href="/about.html" data-nav="about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-title-block">
+      <h1><i class="fas fa-circle-info"></i> About This System</h1>
+      <p class="sub">Learn more about our solution.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="main-card">
+        <p style="margin-top:0;color:var(--muted);line-height:1.65">
+          Training <strong>merges multiple PIMA-schema sources</strong> (UCI-style copies from public GitHub mirrors), optionally your own
+          <code>kaggle*.csv</code> files in <code>backend/data/</code>. Each training run <strong>automatically</strong> tries to
+          download <code>mathchi/diabetes-data-set</code> via <code>kagglehub</code> (set <code>KAGGLEHUB_DATASETS</code> to change).
+          Set <code>USE_KAGGLEHUB=0</code> to disable. Add <code>~/.kaggle/kaggle.json</code> if you get HTTP 403 and accept the
+          dataset terms on kaggle.com. Models compared include Random Forest, histogram gradient boosting, gradient boosting, and logistic regression;
+          the best by hold-out ROC-AUC is saved. You still submit the same eight clinical-style features at prediction time.
+        </p>
+        <h3 style="margin-bottom:0">Features</h3>
+        <ul class="check-list">
+          <li><i class="fas fa-check-circle"></i> Machine learning based prediction</li>
+          <li><i class="fas fa-check-circle"></i> Instant results and risk level assessment</li>
+          <li><i class="fas fa-check-circle"></i> Parameter comparison table and charts</li>
+          <li><i class="fas fa-check-circle"></i> Local prediction history (browser storage)</li>
+          <li><i class="fas fa-check-circle"></i> Optional AI-enriched guidance via API (Groq / Ollama)</li>
+        </ul>
+
+        <div class="disclaimer-box">
+          <strong><i class="fas fa-triangle-exclamation" style="color:var(--blue)"></i> Disclaimer</strong><br />
+          This system is for <strong>educational and demonstration purposes only</strong>. It is not a medical device and does not
+          replace diagnosis, treatment, or advice from a qualified healthcare professional. Always consult your doctor for health decisions.
+        </div>
+      </div>
+      <div>
+        <div class="main-card about-visual">
+          <i class="fas fa-shield-virus" aria-hidden="true"></i>
+          <div style="font-size:3rem;margin-top:0.5rem"><i class="fas fa-stethoscope"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="main-card" style="margin-top:1.5rem">
+      <h3 style="margin-top:0"><i class="fas fa-server" style="color:var(--blue)"></i> API status</h3>
+      <p id="apiStatus" style="color:var(--muted)">Checking…</p>
+      <pre id="modelMeta" style="background:var(--gray-card);padding:1rem;border-radius:10px;overflow:auto;font-size:0.8rem;max-height:220px"></pre>
+    </section>
+
+    <p class="page-footer-note">Diabetes Detection System — Python + ML demo</p>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      DiabetesApp.setActiveNav();
+      const st = document.getElementById("apiStatus");
+      const meta = document.getElementById("modelMeta");
+      try {
+        const h = await DiabetesApp.apiGet("/api/health");
+        st.textContent = h.model_loaded ? "Backend healthy; model loaded." : "Backend reachable; train the model if needed.";
+        if (h.model_loaded) {
+          const info = await DiabetesApp.apiGet("/api/model-info");
+          meta.textContent = JSON.stringify(info, null, 2);
+        } else meta.textContent = "{}";
+      } catch (e) {
+        st.textContent = "Cannot reach API. Run: python run_server.py";
+        meta.textContent = String(e.message || e);
+      }
+    });
+  </script>
+</body>
+</html>
